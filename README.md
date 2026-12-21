@@ -2,7 +2,7 @@
 
 ## Обзор проекта
 
-ДЗ №4 курса Нетологии «Бизнес-ориентированное машинное обучение»: обучение `CatBoostClassifier` на German Credit (OpenML `credit-g`), моделирование сдвига данных, анализ data drift и признаков возможного concept drift с Evidently, аудит fairness по полу и алертинг Prometheus по правилу `ModelF1ScoreLow`. Представленные результаты получены с Evidently **0.7.23**.
+ДЗ №4 курса Нетологии «Бизнес-применение машинного обучения»: обучение `CatBoostClassifier` на German Credit (OpenML `credit-g`), моделирование сдвига данных, анализ data drift и признаков возможного concept drift с Evidently, аудит fairness по полу и алертинг Prometheus по правилу `ModelF1ScoreLow`. Представленные результаты получены с Evidently **0.7.23**.
 
 **Презентация защиты (9 слайдов со скриншотами):** [PDF](presentation/HW4_Monitoring_Defense.pdf) · [PPTX](presentation/HW4_Monitoring_Defense.pptx)
 
