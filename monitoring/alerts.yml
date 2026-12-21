@@ -1,0 +1,11 @@
+groups:
+  - name: model_quality
+    rules:
+      - alert: ModelF1ScoreLow
+        expr: model_f1_score < 0.75
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Model F1 score is below 0.75"
+          description: 'Current binary F1 is {{ $value | printf "%.3f" }}. The score has remained below 0.75 for 10 seconds.'

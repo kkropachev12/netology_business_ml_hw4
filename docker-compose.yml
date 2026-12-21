@@ -1,0 +1,21 @@
+services:
+  exporter:
+    image: python:3.10-slim
+    working_dir: /app
+    command: sh -c "pip install --no-cache-dir prometheus-client && exec python -B -u monitoring/exporter.py"
+    environment:
+      EXPORTER_PORT: "8000"
+      METRICS_PATH: reports/metrics.json
+    volumes:
+      - ./monitoring:/app/monitoring:ro
+      - ./reports:/app/reports:ro
+    ports:
+      - "8000:8000"
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "9090:9090"

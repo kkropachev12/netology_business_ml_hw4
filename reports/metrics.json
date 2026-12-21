@@ -1,0 +1,129 @@
+{
+  "train_row_count": 700,
+  "reference": {
+    "f1": 0.8461538461538461,
+    "f1_macro": 0.7078870496592016,
+    "roc_auc": 0.7895238095238096,
+    "precision": 0.8060344827586207,
+    "recall": 0.8904761904761904,
+    "accuracy": 0.7733333333333333,
+    "confusion_matrix": {
+      "tn": 45,
+      "fp": 45,
+      "fn": 23,
+      "tp": 187
+    },
+    "row_count": 300,
+    "mean_age": 35.88,
+    "target_distribution": {
+      "good": 0.7,
+      "bad": 0.3
+    }
+  },
+  "current": {
+    "f1": 0.6728395061728395,
+    "f1_macro": 0.6443907675791734,
+    "roc_auc": 0.7931944444444444,
+    "precision": 0.5343137254901961,
+    "recall": 0.9083333333333333,
+    "accuracy": 0.6466666666666666,
+    "confusion_matrix": {
+      "tn": 85,
+      "fp": 95,
+      "fn": 11,
+      "tp": 109
+    },
+    "row_count": 300,
+    "mean_age": 40.446666666666665,
+    "target_distribution": {
+      "good": 0.4,
+      "bad": 0.6
+    }
+  },
+  "drift": {
+    "dataset_drift_detected": false,
+    "drifted_columns_count": 10,
+    "drifted_columns_share": 0.43478260869565216,
+    "drifted_columns": [
+      "duration",
+      "age",
+      "checking_status",
+      "credit_history",
+      "personal_status",
+      "property_magnitude",
+      "existing_credits",
+      "foreign_worker",
+      "target",
+      "prediction"
+    ],
+    "age_drift_detected": true,
+    "age_drift_score": 5.439158189288132e-08,
+    "target_drift_detected": true,
+    "target_drift_score": 1.5187850976872141e-13,
+    "prediction_drift_detected": true,
+    "prediction_drift_score": 0.010320896951069747
+  },
+  "fairness": {
+    "reference": {
+      "groups": {
+        "male": {
+          "count": 204,
+          "positive_rate": 0.7205882352941176,
+          "selection_rate": 0.7843137254901961,
+          "tpr": 0.8843537414965986,
+          "fpr": 0.5263157894736842,
+          "precision": 0.8125,
+          "recall": 0.8843537414965986,
+          "f1": 0.8469055374592834
+        },
+        "female": {
+          "count": 96,
+          "positive_rate": 0.65625,
+          "selection_rate": 0.75,
+          "tpr": 0.9047619047619048,
+          "fpr": 0.45454545454545453,
+          "precision": 0.7916666666666666,
+          "recall": 0.9047619047619048,
+          "f1": 0.8444444444444444
+        }
+      },
+      "demographic_parity_diff": 0.03431372549019607,
+      "disparate_impact_ratio": 0.95625,
+      "disparate_impact_ratio_min_max": 0.95625,
+      "four_fifths_rule_passed": true,
+      "equal_opportunity_diff": -0.020408163265306145,
+      "equalized_odds_fpr_diff": 0.07177033492822965
+    },
+    "current": {
+      "groups": {
+        "male": {
+          "count": 198,
+          "positive_rate": 0.41919191919191917,
+          "selection_rate": 0.7171717171717171,
+          "tpr": 0.891566265060241,
+          "fpr": 0.591304347826087,
+          "precision": 0.5211267605633803,
+          "recall": 0.891566265060241,
+          "f1": 0.6577777777777778
+        },
+        "female": {
+          "count": 102,
+          "positive_rate": 0.3627450980392157,
+          "selection_rate": 0.6078431372549019,
+          "tpr": 0.9459459459459459,
+          "fpr": 0.4153846153846154,
+          "precision": 0.5645161290322581,
+          "recall": 0.9459459459459459,
+          "f1": 0.7070707070707071
+        }
+      },
+      "demographic_parity_diff": 0.10932857991681522,
+      "disparate_impact_ratio": 0.8475559237779619,
+      "disparate_impact_ratio_min_max": 0.8475559237779619,
+      "four_fifths_rule_passed": true,
+      "equal_opportunity_diff": -0.054379680885704995,
+      "equalized_odds_fpr_diff": 0.17591973244147158
+    }
+  },
+  "alert_threshold": 0.75
+}

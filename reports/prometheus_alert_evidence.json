@@ -1,0 +1,114 @@
+{
+  "model_f1_score": 0.6728395061728395,
+  "alerts": {
+    "status": "success",
+    "data": {
+      "alerts": [
+        {
+          "labels": {
+            "alertname": "ModelF1ScoreLow",
+            "instance": "127.0.0.1:8000",
+            "job": "ml_model_exporter",
+            "severity": "critical"
+          },
+          "annotations": {
+            "description": "Current binary F1 is 0.673. The score has remained below 0.75 for 10 seconds.",
+            "summary": "Model F1 score is below 0.75"
+          },
+          "state": "firing",
+          "activeAt": "2026-12-21T15:05:54.475946042Z",
+          "value": "6.728395061728395e-01"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "status": "success",
+    "data": {
+      "groups": [
+        {
+          "name": "model_quality",
+          "file": "monitoring/alerts.yml",
+          "rules": [
+            {
+              "state": "firing",
+              "name": "ModelF1ScoreLow",
+              "query": "model_f1_score < 0.75",
+              "duration": 10,
+              "keepFiringFor": 0,
+              "labels": {
+                "severity": "critical"
+              },
+              "annotations": {
+                "description": "Current binary F1 is {{ $value | printf \"%.3f\" }}. The score has remained below 0.75 for 10 seconds.",
+                "summary": "Model F1 score is below 0.75"
+              },
+              "alerts": [
+                {
+                  "labels": {
+                    "alertname": "ModelF1ScoreLow",
+                    "instance": "127.0.0.1:8000",
+                    "job": "ml_model_exporter",
+                    "severity": "critical"
+                  },
+                  "annotations": {
+                    "description": "Current binary F1 is 0.673. The score has remained below 0.75 for 10 seconds.",
+                    "summary": "Model F1 score is below 0.75"
+                  },
+                  "state": "firing",
+                  "activeAt": "2026-12-21T15:05:54.475946042Z",
+                  "value": "6.728395061728395e-01"
+                }
+              ],
+              "health": "ok",
+              "evaluationTime": 0.0006965,
+              "lastEvaluation": "2026-12-21T18:06:04.480167+03:00",
+              "type": "alerting"
+            }
+          ],
+          "interval": 5,
+          "limit": 0,
+          "evaluationTime": 0.000746792,
+          "lastEvaluation": "2026-12-21T18:06:04.480122+03:00"
+        }
+      ]
+    }
+  },
+  "targets": {
+    "status": "success",
+    "data": {
+      "activeTargets": [
+        {
+          "discoveredLabels": {
+            "__address__": "127.0.0.1:8000",
+            "__always_scrape_classic_histograms__": "false",
+            "__convert_classic_histograms_to_nhcb__": "false",
+            "__metrics_path__": "/metrics",
+            "__scheme__": "http",
+            "__scrape_interval__": "5s",
+            "__scrape_native_histograms__": "false",
+            "__scrape_timeout__": "5s",
+            "job": "ml_model_exporter"
+          },
+          "labels": {
+            "instance": "127.0.0.1:8000",
+            "job": "ml_model_exporter"
+          },
+          "scrapePool": "ml_model_exporter",
+          "scrapeUrl": "http://127.0.0.1:8000/metrics",
+          "globalUrl": "http://localhost:8000/metrics",
+          "lastError": "",
+          "lastScrape": "2026-12-21T18:06:03.762327+03:00",
+          "lastScrapeDuration": 0.002223042,
+          "health": "up",
+          "scrapeInterval": "5s",
+          "scrapeTimeout": "5s"
+        }
+      ],
+      "droppedTargets": [],
+      "droppedTargetCounts": {
+        "ml_model_exporter": 0
+      }
+    }
+  }
+}

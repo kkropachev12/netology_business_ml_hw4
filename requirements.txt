@@ -1,0 +1,12 @@
+scikit-learn
+pandas
+numpy
+catboost
+evidently>=0.7
+prometheus-client
+matplotlib
+scipy
+ipykernel
+nbconvert
+nbformat
+PyYAML
