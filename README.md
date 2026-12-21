@@ -4,6 +4,8 @@
 
 ДЗ №4 курса Нетологии «Бизнес-ориентированное машинное обучение»: обучение `CatBoostClassifier` на German Credit (OpenML `credit-g`), моделирование сдвига данных, анализ data drift и признаков возможного concept drift с Evidently, аудит fairness по полу и алертинг Prometheus по правилу `ModelF1ScoreLow`. Представленные результаты получены с Evidently **0.7.23**.
 
+**Презентация защиты (9 слайдов со скриншотами):** [PDF](presentation/HW4_Monitoring_Defense.pdf) · [PPTX](presentation/HW4_Monitoring_Defense.pptx)
+
 Положительный класс — `good`. Модель обучена на 700 строках и проверена на 300 строках reference. Current получен повторной выборкой из reference с балансом `good`/`bad` 40/60 и добавлением 5 лет к возрасту каждого выбранного клиента. Производный признак `sex` извлекается из `personal_status` и используется для аудита, но не передаётся в модель отдельно; исходный `personal_status` входит в модель.
 
 ## Структура репозитория
@@ -28,6 +30,9 @@
 │   └── prometheus.yml
 ├── notebooks/
 │   └── hw4_monitoring.ipynb
+├── presentation/
+│   ├── HW4_Monitoring_Defense.pdf
+│   └── HW4_Monitoring_Defense.pptx
 └── reports/
     ├── evidently_drift_report.html
     ├── metrics.json
